@@ -1,11 +1,11 @@
 // Service Worker for PLANTA 14 FSF Attendance PWA
-const CACHE_NAME = 'planta14-fsf-v12';
+const CACHE_NAME = 'planta14-fsf-v13';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './css/app.css',
-  './js/app.js',
+  './css/app.css?v=13',
+  './js/app.js?v=13',
   './js/calendar.js',
   './js/storage.js',
   './js/stats.js',
