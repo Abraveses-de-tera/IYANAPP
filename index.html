@@ -37,7 +37,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/app.css?v=14">
+  <link rel="stylesheet" href="css/app.css?v=16">
 </head>
 <body>
 
@@ -439,11 +439,11 @@
           Elige cómo prefieres ver la pelota animada en la aplicación:
         </p>
         <div class="ball-mode-selector" id="ball-mode-selector">
-          <button class="btn-ball-mode active" data-ball-mode="bouncing">
-            ⚽ Botando por pantalla
-          </button>
-          <button class="btn-ball-mode" data-ball-mode="spinning">
+          <button class="btn-ball-mode active" data-ball-mode="spinning">
             🔄 Icono girando
+          </button>
+          <button class="btn-ball-mode" data-ball-mode="bouncing">
+            ⚽ Botando por pantalla
           </button>
           <button class="btn-ball-mode" data-ball-mode="disabled">
             ⏹️ Desactivada
@@ -668,7 +668,7 @@
   <!-- ========================================================
        FLOATING ANIMATED FUTSAL BALL (BOTANDO / GIRANDO)
        ======================================================== -->
-  <div id="futsal-floating-ball" class="futsal-ball-container bouncing" title="Toca para cambiar modo de balón">
+  <div id="futsal-floating-ball" class="futsal-ball-container spinning" title="Toca para activar movimiento por pantalla">
     <div class="futsal-ball-wrapper">
       <svg viewBox="0 0 100 100" class="futsal-ball-svg" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -723,12 +723,12 @@
 
   <!-- Core App Modules -->
   <script>window.DEFAULT_TEAM_ID = 'senior';</script>
-  <script src="js/teams.js?v=15"></script>
-  <script src="js/storage.js?v=14"></script>
-  <script src="js/calendar.js?v=14"></script>
-  <script src="js/stats.js?v=14"></script>
-  <script src="js/export.js?v=14"></script>
-  <script src="js/app.js?v=14"></script>
+  <script src="js/teams.js?v=16"></script>
+  <script src="js/storage.js?v=16"></script>
+  <script src="js/calendar.js?v=16"></script>
+  <script src="js/stats.js?v=16"></script>
+  <script src="js/export.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
 
   <!-- Register Service Worker -->
   <script>

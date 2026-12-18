@@ -1604,7 +1604,13 @@
   const ballModeButtons = document.querySelectorAll('.btn-ball-mode');
   const btnBallHeaderToggle = document.getElementById('btn-ball-header-toggle');
 
-  let currentBallMode = localStorage.getItem((window.ACTIVE_TEAM && window.ACTIVE_TEAM.ballModeKey) || 'planta14_ball_mode') || 'bouncing';
+  const ballModeStorageKey = (window.ACTIVE_TEAM && window.ACTIVE_TEAM.ballModeKey) || 'planta14_ball_mode';
+  const ballDefaultMigratedKey = `${ballModeStorageKey}_default_v2`;
+  if (!localStorage.getItem(ballDefaultMigratedKey)) {
+    localStorage.setItem(ballDefaultMigratedKey, '1');
+    localStorage.setItem(ballModeStorageKey, 'spinning');
+  }
+  let currentBallMode = localStorage.getItem(ballModeStorageKey) || 'spinning';
   let ballAnimFrameId = null;
 
   // Physics state for bouncing mode
@@ -1661,21 +1667,21 @@
   }
 
   function cycleNextBallMode() {
-    if (currentBallMode === 'bouncing') {
-      setBallMode('spinning');
-      showToast('🔄 Modo icono en esquina dando vueltas');
-    } else if (currentBallMode === 'spinning') {
+    if (currentBallMode === 'spinning') {
+      setBallMode('bouncing');
+      showToast('⚽ Pelota botando por la pantalla');
+    } else if (currentBallMode === 'bouncing') {
       setBallMode('disabled');
       showToast('⏹️ Pelota desactivada');
     } else {
-      setBallMode('bouncing');
-      showToast('⚽ Pelota botando por la pantalla');
+      setBallMode('spinning');
+      showToast('🔄 Pelota fija en esquina activada');
     }
   }
 
   function setBallMode(mode) {
     currentBallMode = mode;
-    localStorage.setItem((window.ACTIVE_TEAM && window.ACTIVE_TEAM.ballModeKey) || 'planta14_ball_mode', mode);
+    localStorage.setItem(ballModeStorageKey, mode);
 
     ballModeButtons.forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-ball-mode') === mode);
