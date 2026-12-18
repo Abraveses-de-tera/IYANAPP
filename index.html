@@ -37,7 +37,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/app.css?v=13">
+  <link rel="stylesheet" href="css/app.css?v=14">
 </head>
 <body>
 
@@ -49,8 +49,8 @@
     <div class="brand-wrapper">
       <img src="icons/logo-brand.png" alt="Planta14" class="brand-logo">
       <div class="brand-info">
-        <h1>PLANTA 14 <span>FSF</span></h1>
-        <p>Fútbol Sala Femenino</p>
+        <h1><span id="header-brand-main">PLANTA 14</span> <span id="header-brand-accent" class="brand-accent">FSF</span></h1>
+        <p id="header-brand-subtitle">Fútbol Sala Femenino</p>
       </div>
     </div>
     <div class="header-actions">
@@ -68,15 +68,16 @@
     <div class="team-switcher-inner">
       <span class="team-switcher-label">Equipo</span>
       <div class="team-switcher-pills">
-        <span class="team-switch-btn active" aria-current="page">
+        <button type="button" class="team-switch-btn active" data-team-id="senior" aria-current="page" title="Cambiar a PLANTA 14 SENIOR">
           <span class="team-switch-dot"></span>
           <span>Senior</span>
-        </span>
-        <a href="https://abraveses-de-tera.github.io/Abraveses-de-tera-PLANTA14-CADETES/" class="team-switch-btn" title="Cambiar a PLANTA 14 CADETES">
+          <span class="team-switch-arrow" aria-hidden="true" style="display: none;">⇄</span>
+        </button>
+        <button type="button" class="team-switch-btn" data-team-id="cadetes" title="Cambiar a PLANTA 14 CADETES">
           <span class="team-switch-dot"></span>
           <span>Cadetes</span>
           <span class="team-switch-arrow" aria-hidden="true">⇄</span>
-        </a>
+        </button>
       </div>
     </div>
   </nav>
@@ -330,7 +331,7 @@
           <div class="stat-box">
             <span class="stat-box-title">Jugadoras en Plantilla</span>
             <div id="stat-active-players" class="stat-box-value">13</div>
-            <span class="stat-box-sub">Planta14 Futsal</span>
+            <span id="stat-team-sub" class="stat-box-sub">Planta14 Futsal</span>
           </div>
         </div>
       </div>
@@ -432,7 +433,7 @@
       <div class="card">
         <h3 class="card-title">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-          Animación Balón Planta14
+          <span id="ball-card-title">Animación Balón Planta14</span>
         </h3>
         <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 12px;">
           Elige cómo prefieres ver la pelota animada en la aplicación:
@@ -452,7 +453,7 @@
 
 
 
-      <div style="text-align: center; padding: 12px; font-size: 0.7rem; color: var(--text-muted);">
+      <div id="app-version-footer" style="text-align: center; padding: 12px; font-size: 0.7rem; color: var(--text-muted);">
         PLANTA 14 FSF v1.0.0 &bull; Fútbol Sala Femenino &bull; 2026/2027
       </div>
 
@@ -622,7 +623,7 @@
         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
           <img src="icons/logo-brand.png" alt="Planta14" style="width: 32px; height: 32px; background: #FFF; border-radius: 6px; padding: 2px;">
           <div>
-            <div style="font-weight: 800; font-size: 0.95rem; color: #FFF;">PLANTA 14 FUTSAL</div>
+            <div id="wa-card-team-title" style="font-weight: 800; font-size: 0.95rem; color: #FFF;">PLANTA 14 FUTSAL</div>
             <div id="wa-card-type" style="font-size: 0.72rem; color: var(--accent-training); font-weight: 700;">CONVOCATORIA</div>
           </div>
         </div>
@@ -721,11 +722,13 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <!-- Core App Modules -->
-  <script src="js/storage.js"></script>
-  <script src="js/calendar.js"></script>
-  <script src="js/stats.js"></script>
-  <script src="js/export.js"></script>
-  <script src="js/app.js?v=13"></script>
+  <script>window.DEFAULT_TEAM_ID = 'senior';</script>
+  <script src="js/teams.js?v=14"></script>
+  <script src="js/storage.js?v=14"></script>
+  <script src="js/calendar.js?v=14"></script>
+  <script src="js/stats.js?v=14"></script>
+  <script src="js/export.js?v=14"></script>
+  <script src="js/app.js?v=14"></script>
 
   <!-- Register Service Worker -->
   <script>

@@ -1,15 +1,16 @@
 // Service Worker for PLANTA 14 FSF Attendance PWA
-const CACHE_NAME = 'planta14-fsf-v13';
+const CACHE_NAME = 'planta14-fsf-v14';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './css/app.css?v=13',
-  './js/app.js?v=13',
-  './js/calendar.js',
-  './js/storage.js',
-  './js/stats.js',
-  './js/export.js',
+  './css/app.css?v=14',
+  './js/teams.js?v=14',
+  './js/app.js?v=14',
+  './js/calendar.js?v=14',
+  './js/storage.js?v=14',
+  './js/stats.js?v=14',
+  './js/export.js?v=14',
   './icons/favicon-32.png',
   './icons/favicon-64.png',
   './icons/apple-touch-icon.png',
@@ -58,6 +59,24 @@ self.addEventListener('fetch', (event) => {
 
   // Firestore / Firebase API calls should bypass service worker cache
   if (url.hostname.includes('firestore.googleapis.com') || url.hostname.includes('firebaseio.com')) {
+    return;
+  }
+
+  // Network-First for HTML navigation requests so PWA updates apply immediately when online
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put('./index.html', copy);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
     return;
   }
 

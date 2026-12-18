@@ -60,8 +60,9 @@ class CalendarEngine {
   getScheduledType(dateStr) {
     const date = this.parseDate(dateStr);
     const dayOfWeek = date.getDay(); // 0 = Sun, 1 = Mon, ..., 6 = Sat
+    const trainingDays = (window.ACTIVE_TEAM && window.ACTIVE_TEAM.trainingDays) || [1, 3, 4];
 
-    if (dayOfWeek === 1 || dayOfWeek === 3 || dayOfWeek === 4) {
+    if (trainingDays.includes(dayOfWeek)) {
       return 'training';
     }
     if (dayOfWeek === 6) {

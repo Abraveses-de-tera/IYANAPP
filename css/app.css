@@ -85,12 +85,15 @@ body {
 .brand-wrapper {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
 }
 
 .brand-logo {
   width: 36px;
   height: 36px;
+  flex-shrink: 0;
   border-radius: 8px;
   background: #FFFFFF;
   padding: 2px;
@@ -98,28 +101,56 @@ body {
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
 }
 
-.brand-info h1 {
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  color: var(--text-main);
-  line-height: 1.1;
+.brand-info {
+  min-width: 0;
+  overflow: hidden;
 }
 
-.brand-info h1 span {
+.brand-info h1 {
+  font-size: clamp(0.9rem, 3.6vw, 1.15rem);
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--text-main);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-info h1 span.brand-accent,
+.brand-info h1 span:last-child {
   color: var(--accent-training);
 }
 
 .brand-info p {
-  font-size: 0.7rem;
+  font-size: clamp(0.62rem, 2.4vw, 0.7rem);
   color: var(--text-secondary);
   font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 390px) {
+  .app-header {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+  .badge-mode {
+    padding: 4px 8px;
+    font-size: 0.68rem;
+  }
 }
 
 .badge-mode {
@@ -217,23 +248,25 @@ body {
   height: 28px;
   padding: 0 12px;
   border-radius: 16px;
+  font-family: inherit;
   font-size: 0.76rem;
   font-weight: 700;
   text-decoration: none;
   color: var(--text-secondary);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-subtle);
+  cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
-a.team-switch-btn:hover {
+.team-switch-btn:not(.active):hover {
   background: rgba(56, 189, 248, 0.14);
   border-color: var(--accent-info);
   color: var(--text-main);
 }
 
-a.team-switch-btn:active {
+.team-switch-btn:not(.active):active {
   transform: scale(0.97);
 }
 

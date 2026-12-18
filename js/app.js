@@ -1604,7 +1604,7 @@
   const ballModeButtons = document.querySelectorAll('.btn-ball-mode');
   const btnBallHeaderToggle = document.getElementById('btn-ball-header-toggle');
 
-  let currentBallMode = localStorage.getItem('planta14_ball_mode') || 'bouncing';
+  let currentBallMode = localStorage.getItem((window.ACTIVE_TEAM && window.ACTIVE_TEAM.ballModeKey) || 'planta14_ball_mode') || 'bouncing';
   let ballAnimFrameId = null;
 
   // Physics state for bouncing mode
@@ -1675,7 +1675,7 @@
 
   function setBallMode(mode) {
     currentBallMode = mode;
-    localStorage.setItem('planta14_ball_mode', mode);
+    localStorage.setItem((window.ACTIVE_TEAM && window.ACTIVE_TEAM.ballModeKey) || 'planta14_ball_mode', mode);
 
     ballModeButtons.forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-ball-mode') === mode);
@@ -1755,12 +1755,67 @@
   }
 
   // ==========================================================================
+  // MULTI-TEAM PROFILE SYNC & SWITCHER (SENIOR <-> CADETES)
+  // ==========================================================================
+  function initTeamProfileUI() {
+    const team = window.ACTIVE_TEAM;
+    if (!team) return;
+
+    document.title = `${team.appName} - Control de Asistencia`;
+
+    const brandMain = document.getElementById('header-brand-main');
+    const brandAccent = document.getElementById('header-brand-accent');
+    const brandSubtitle = document.getElementById('header-brand-subtitle');
+    if (brandMain) brandMain.textContent = team.brandMain;
+    if (brandAccent) brandAccent.textContent = team.brandAccent;
+    if (brandSubtitle) brandSubtitle.textContent = team.subtitle;
+
+    const statTeamSub = document.getElementById('stat-team-sub');
+    if (statTeamSub) statTeamSub.textContent = team.teamName;
+
+    const resultInput = document.getElementById('input-session-result');
+    if (resultInput) resultInput.placeholder = team.resultPlaceholder;
+
+    const ballCardTitle = document.getElementById('ball-card-title');
+    if (ballCardTitle) ballCardTitle.textContent = `Animación Balón ${team.teamName}`;
+
+    const waCardTeamTitle = document.getElementById('wa-card-team-title');
+    if (waCardTeamTitle) waCardTeamTitle.textContent = team.appName;
+
+    const versionFooter = document.getElementById('app-version-footer');
+    if (versionFooter) versionFooter.textContent = team.versionFooter;
+
+    const switchButtons = document.querySelectorAll('.team-switch-btn[data-team-id]');
+    switchButtons.forEach((btn) => {
+      const targetId = btn.getAttribute('data-team-id');
+      const isActive = targetId === team.id;
+      const arrow = btn.querySelector('.team-switch-arrow');
+
+      btn.classList.toggle('active', isActive);
+      if (isActive) {
+        btn.setAttribute('aria-current', 'page');
+        if (arrow) arrow.style.display = 'none';
+      } else {
+        btn.removeAttribute('aria-current');
+        if (arrow) arrow.style.display = 'inline';
+      }
+
+      btn.addEventListener('click', () => {
+        if (!isActive && typeof window.switchActiveTeam === 'function') {
+          window.switchActiveTeam(targetId);
+        }
+      });
+    });
+  }
+
+  // ==========================================================================
   // APP INITIALIZATION
   // ==========================================================================
+  initTeamProfileUI();
   updateAuthUI();
   updateSyncIndicator();
   renderCalendar();
   initBallSystem();
 
-  console.log('PLANTA 14 FSF cargada con éxito.');
+  console.log(`${(window.ACTIVE_TEAM && window.ACTIVE_TEAM.appName) || 'PLANTA 14 FSF'} cargada con éxito.`);
 })();

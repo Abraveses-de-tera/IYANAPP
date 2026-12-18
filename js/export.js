@@ -46,9 +46,12 @@ class ExportEngine {
       return false;
     }
 
+    const teamAppName = (window.ACTIVE_TEAM && window.ACTIVE_TEAM.appName) || 'PLANTA 14 FSF';
+    const exportPrefix = (window.ACTIVE_TEAM && window.ACTIVE_TEAM.exportPrefix) || 'Planta14';
+
     // 1. Sheet: Resumen de Jugadoras
     const summaryData = [
-      ['PLANTA 14 FSF - FÚTBOL SALA FEMENINO'],
+      [`${teamAppName} - FÚTBOL SALA FEMENINO`],
       ['INFORME DE ASISTENCIA'],
       ['Rango de fechas:', `${startDate || 'Inicio'} hasta ${endDate || 'Fin'}`],
       ['Fecha de generación:', new Date().toLocaleDateString('es-ES')],
@@ -102,7 +105,7 @@ class ExportEngine {
     }
 
     const matrixData = [
-      ['PLANTA 14 FSF : MATRIZ DE ASISTENCIA'],
+      [`${teamAppName} : MATRIZ DE ASISTENCIA`],
       matrixHeader
     ];
 
@@ -125,7 +128,7 @@ class ExportEngine {
 
     // 3. Sheet: Detalle de Sesiones
     const sessionDetailsData = [
-      ['PLANTA 14 FSF - DETALLE DE SESIONES'],
+      [`${teamAppName} - DETALLE DE SESIONES`],
       ['Fecha', 'Tipo', 'Rival / Notas', 'Resultado', 'Presentes', 'Ausentes', '% Asistencia', 'Lista de Ausentes']
     ];
 
@@ -172,7 +175,7 @@ class ExportEngine {
     XLSX.utils.book_append_sheet(wb, wsMatrix, 'Matriz Asistencia');
     XLSX.utils.book_append_sheet(wb, wsDetails, 'Sesiones');
 
-    const filename = `Planta14_Asistencia_${startDate || 'Temporada'}_al_${endDate || 'Fin'}.xlsx`;
+    const filename = `${exportPrefix}_Asistencia_${startDate || 'Temporada'}_al_${endDate || 'Fin'}.xlsx`;
     XLSX.writeFile(wb, filename);
     return true;
   }
@@ -227,8 +230,9 @@ class ExportEngine {
       csvContent += `"${player.name}";"${player.number || ''}";"${player.position || ''}";"${player.active ? 'Activa' : 'Baja'}";${entAsist};${entTot};"${pctEnt}%";${partAsist};${partTot};"${pctPart}%";${totAsist};${totReg};"${pctTot}%"\r\n`;
     }
 
+    const exportPrefix = (window.ACTIVE_TEAM && window.ACTIVE_TEAM.exportPrefix) || 'Planta14';
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const filename = `Planta14_Asistencia_${startDate || 'Temporada'}_${endDate || 'Fin'}.csv`;
+    const filename = `${exportPrefix}_Asistencia_${startDate || 'Temporada'}_${endDate || 'Fin'}.csv`;
     this.downloadBlob(blob, filename);
     return true;
   }
@@ -250,9 +254,10 @@ class ExportEngine {
         useCORS: true
       });
 
+      const exportPrefix = (window.ACTIVE_TEAM && window.ACTIVE_TEAM.exportPrefix) || 'Planta14';
       canvas.toBlob((blob) => {
         if (blob) {
-          this.downloadBlob(blob, `Planta14_Asistencia_${dateStr}.png`);
+          this.downloadBlob(blob, `${exportPrefix}_Asistencia_${dateStr}.png`);
         }
       }, 'image/png');
 
@@ -270,9 +275,11 @@ class ExportEngine {
   generateWhatsAppText(dateStr, session, players) {
     const isCancelled = session && (session.type === 'none' || session.cancelled === true);
     const dateFormatted = window.calendarEngine.formatDateSpanishLong(dateStr);
+    const waHeader = (window.ACTIVE_TEAM && window.ACTIVE_TEAM.whatsappHeader) || 'PLANTA 14 FÚTBOL SALA FEMENINO';
+    const waFooter = (window.ACTIVE_TEAM && window.ACTIVE_TEAM.whatsappFooter) || 'PLANTA 14 FSF';
 
     if (isCancelled) {
-      let text = `📢 *PLANTA 14 FÚTBOL SALA FEMENINO*\n`;
+      let text = `📢 *${waHeader}*\n`;
       text += `📅 *${dateFormatted}*\n\n`;
       text += `🚫 *ENTRENAMIENTO CANCELADO / DÍA LIBRE*\n`;
       if (session.notes) {
@@ -280,14 +287,14 @@ class ExportEngine {
       } else {
         text += `_Hoy no se realiza sesión de entrenamiento._\n\n`;
       }
-      text += `_Generado con PLANTA 14 FSF_`;
+      text += `_Generado con ${waFooter}_`;
       return text;
     }
 
     const isMatch = session.type === 'match';
     const typeTitle = isMatch ? '⚽ CONVOCATORIA Y ASISTENCIA PARTIDO' : '🏃‍♀️ ASISTENCIA ENTRENAMIENTO';
 
-    let text = `*PLANTA 14 FÚTBOL SALA FEMENINO*\n`;
+    let text = `*${waHeader}*\n`;
     text += `${typeTitle}\n`;
     text += `📅 *${dateFormatted}*\n`;
 
@@ -336,7 +343,7 @@ class ExportEngine {
     }
 
     text += `📊 *Asistencia:* ${presentList.length}/${totalActive} (${pct}%)\n`;
-    text += `_Generado con PLANTA 14 FSF_`;
+    text += `_Generado con ${waFooter}_`;
 
     return text;
   }
@@ -348,9 +355,10 @@ class ExportEngine {
     const encoded = encodeURI(text);
     const waUrl = `https://api.whatsapp.com/send?text=${encoded}`;
 
+    const teamTitle = (window.ACTIVE_TEAM && window.ACTIVE_TEAM.appName) || 'PLANTA 14 FSF';
     if (navigator.share) {
       navigator.share({
-        title: 'PLANTA 14 FSF',
+        title: teamTitle,
         text: text
       }).catch(() => {
         window.open(waUrl, '_blank');
