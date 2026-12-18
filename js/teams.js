@@ -3,7 +3,8 @@
  * Allows instant in-app switching without leaving the installed PWA scope.
  */
 (function () {
-  const SESSION_TEAM_KEY = 'p14_session_team';
+  const defaultId = window.DEFAULT_TEAM_ID === 'cadetes' ? 'cadetes' : 'senior';
+  const SESSION_TEAM_KEY = `p14_session_team_${defaultId}`;
 
   window.TEAMS_CONFIG = {
     senior: {
@@ -78,7 +79,6 @@
     }
   };
 
-  const defaultId = window.DEFAULT_TEAM_ID === 'cadetes' ? 'cadetes' : 'senior';
   let activeId = defaultId;
 
   try {
