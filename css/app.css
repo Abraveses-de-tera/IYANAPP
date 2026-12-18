@@ -28,6 +28,7 @@
 
   /* UI Dimensions */
   --header-height: 60px;
+  --switcher-height: 40px;
   --nav-height: 65px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -54,7 +55,7 @@ html, body {
 body {
   display: flex;
   flex-direction: column;
-  padding-top: calc(var(--header-height) + var(--safe-top));
+  padding-top: calc(var(--header-height) + var(--switcher-height) + var(--safe-top));
   padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 10px);
   user-select: none;
 }
@@ -159,6 +160,106 @@ body {
 }
 .sync-indicator.error {
   background: var(--accent-danger);
+}
+
+/* ==========================================================================
+   Team Switcher Bar (Senior <-> Cadetes)
+   ========================================================================== */
+.team-switcher-bar {
+  position: fixed;
+  top: calc(var(--header-height) + var(--safe-top));
+  left: 0;
+  right: 0;
+  height: var(--switcher-height);
+  background: rgba(8, 10, 15, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  z-index: 99;
+}
+
+.team-switcher-inner {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.team-switcher-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.team-switcher-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 340px;
+}
+
+.team-switch-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 16px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+a.team-switch-btn:hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: var(--accent-info);
+  color: var(--text-main);
+}
+
+a.team-switch-btn:active {
+  transform: scale(0.97);
+}
+
+.team-switch-btn.active {
+  background: rgba(0, 230, 118, 0.16);
+  border-color: var(--accent-training);
+  color: var(--accent-training);
+  box-shadow: 0 0 10px var(--accent-training-glow);
+  cursor: default;
+}
+
+.team-switch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.team-switch-btn.active .team-switch-dot {
+  background: var(--accent-training);
+  box-shadow: 0 0 6px var(--accent-training);
+}
+
+.team-switch-arrow {
+  font-size: 0.78rem;
+  opacity: 0.8;
 }
 
 /* ==========================================================================
@@ -1206,7 +1307,7 @@ body {
 /* Toast Notifications */
 .toast-container {
   position: fixed;
-  top: calc(var(--header-height) + var(--safe-top) + 10px);
+  top: calc(var(--header-height) + var(--switcher-height) + var(--safe-top) + 10px);
   left: 50%;
   transform: translateX(-50%);
   display: flex;

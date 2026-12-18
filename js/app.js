@@ -1718,7 +1718,8 @@
 
       const minX = 6;
       const maxX = Math.max(minX + 10, window.innerWidth - ballSize - 6);
-      const minY = 62; // Below top header
+      const switcherBar = document.querySelector('.team-switcher-bar');
+      const minY = switcherBar ? switcherBar.getBoundingClientRect().bottom + 2 : 62; // Below top header & team switcher
       const maxY = Math.max(minY + 20, window.innerHeight - 70 - ballSize); // Above bottom nav
 
       posX += velX;
